@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<title>Fresh Arrival Turnovers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--surface:#0a0a0a;--surface-2:#111;--surface-3:#181818;
+  --line:#ffffff14;--line-2:#ffffff26;--line-3:#ffffff45;
+  --ivory:#f4f5f7;--silver:#c2c5cb;--muted:#8b9099;--dim:#7d828b;
+  --ease:cubic-bezier(.2,.7,.2,1);--t-fast:.18s;--t:.32s;--t-slow:.5s;--stagger:45ms;--radius:12px;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:Poppins,system-ui,sans-serif;--body:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ivory)}
+body{font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--ivory);text-underline-offset:3px;text-decoration-color:var(--line-3)}
+a:hover{text-decoration-color:var(--ivory)}
+::selection{background:var(--ivory);color:#000}
+:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}
+/* these rules beat the line above, so they restate the ring; list rows draw it inside because .list clips overflow */
+.box:focus-visible,.toggle input:focus-visible,input[type=file]:focus-visible,.stars button:focus-visible{outline:1px solid var(--ivory);outline-offset:2px;border-radius:6px}
+.item:focus-visible{outline:1px solid var(--ivory);outline-offset:-2px}
+
+/* ---------- shell ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 16px;height:56px;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mark{flex:none;width:26px;height:26px;border:1px solid var(--line-3);border-radius:7px;display:grid;place-items:center;font:700 10px var(--mono);letter-spacing:.04em}
+.brand{min-width:0;font:700 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--dim);font-weight:400;letter-spacing:.16em;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+.top .grow{flex:1}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto}
+@media(min-width:900px){.shell.side{grid-template-columns:200px minmax(0,1fr)}}
+main{padding:20px 16px 90px;min-width:0}
+@media(min-width:900px){main{padding:28px 32px 80px}}
+
+/* nav: scrollable mono strip on phones, sidebar on desktop */
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:56px;z-index:15;background:#000}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{all:unset;cursor:pointer;flex:none;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  padding:8px 12px;border-radius:999px;transition:color var(--t-fast),background var(--t-fast)}
+nav.tabs button:hover{color:var(--ivory)}
+nav.tabs button:focus-visible{outline:1px solid var(--ivory)}
+nav.tabs button.on{color:#000;background:var(--ivory)}
+nav.tabs .n{display:inline-block;min-width:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:var(--line-2);color:var(--ivory);text-align:center;font-size:10px;letter-spacing:0}
+nav.tabs button.on .n{background:#000;color:var(--ivory)}
+@media(min-width:900px){
+  nav.tabs{flex-direction:column;height:calc(100vh - 56px);border-bottom:0;border-right:1px solid var(--line);padding:28px 14px;gap:2px}
+  nav.tabs button{padding:10px 12px;border-radius:8px}
+}
+
+/* ---------- type ---------- */
+h1{font:800 clamp(26px,5vw,38px)/1.08 var(--display);letter-spacing:-.02em;margin:4px 0 6px}
+h2,.label{font:400 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.label{margin:0 0 6px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}.small{font-size:13px}
+.lede{color:var(--silver);margin:0 0 6px;max-width:60ch}
+
+/* ---------- panels with corner ticks ---------- */
+.panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 10px;
+  transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
+.panel::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--line-3);pointer-events:none;
+  -webkit-mask:conic-gradient(at 12px 12px,#0000 75%,#000 0) 0 0/calc(100% - 12px) calc(100% - 12px);mask:conic-gradient(at 12px 12px,#0000 75%,#000 0) 0 0/calc(100% - 12px) calc(100% - 12px)}
+.panel.hot{border-color:var(--line-2);background:var(--surface-2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row.tight{gap:6px}
+.stack>*+*{margin-top:8px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid .panel{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+/* KPI tiles */
+.kpi{padding:14px 16px}
+.kpi .v{font:700 clamp(22px,4.5vw,30px)/1.1 var(--display);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .s{color:var(--dim);font-size:12px;margin-top:2px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font:400 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;color:var(--silver);white-space:nowrap;vertical-align:middle}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+.chip.solid{background:var(--ivory);color:#000;border-color:var(--ivory)}
+.chip.ghost::before{display:none}
+.chip.warn{color:var(--ivory);border-color:var(--ivory);animation:pulse 2.4s var(--ease) infinite}
+.chip.off{color:var(--dim)}
+
+/* ---------- buttons ---------- */
+button,.btn{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:999px;padding:11px 18px;
+  border:1px solid var(--ivory);background:var(--ivory);color:#000;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast),transform var(--t-fast),opacity var(--t-fast);
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+button:hover,.btn:hover{background:#000;color:var(--ivory)}
+button:active,.btn:active{transform:scale(.97)}
+button.ghost,.btn.ghost{background:transparent;color:var(--ivory);border-color:var(--line-3)}
+button.ghost:hover,.btn.ghost:hover{background:var(--ivory);color:#000;border-color:var(--ivory)}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:8px 10px;min-height:32px}
+button.quiet:hover{color:var(--ivory);background:var(--surface-3)}
+button.sm,.btn.sm{padding:7px 12px;min-height:32px;font-size:10.5px}
+button.wide{width:100%}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+button:disabled:hover{background:var(--ivory);color:#000}
+button.busy{pointer-events:none;opacity:.6}
+button.busy::after{content:"";width:12px;height:12px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+
+/* ---------- forms ---------- */
+label.f{display:block;margin:12px 0 0}
+label.f>span{display:block;font:400 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+label.f>em{display:block;font-style:normal;color:var(--dim);font-size:12px;margin-top:4px}
+input,select,textarea{width:100%;font:16px var(--body);color:var(--ivory);background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;
+  padding:11px 12px;transition:border-color var(--t-fast),background var(--t-fast);-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ivory);background:var(--surface-3)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input[type=file]{padding:10px;font-size:13px}
+input[type=file]::file-selector-button{font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:8px 12px;margin-right:10px;background:var(--ivory);color:#000;cursor:pointer}
+.box{flex:none;width:20px;height:20px;border:1px solid var(--line-3);border-radius:6px;display:grid;place-items:center;transition:background var(--t-fast),border-color var(--t-fast);margin:1px 0 0;padding:0;cursor:pointer}
+.box:checked{background:var(--ivory);border-color:var(--ivory)}
+.box:checked::after{content:"";width:9px;height:5px;border:2px solid #000;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.check .box:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--dim)}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:14px}
+.toggle input{flex:none;width:36px;height:20px;padding:0;border-radius:999px;border:1px solid var(--line-3);background:transparent;position:relative;transition:background var(--t-fast);cursor:pointer}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform var(--t) var(--ease),background var(--t-fast)}
+.toggle input:checked{background:var(--ivory)}
+.toggle input:checked::after{transform:translateX(16px);background:#000}
+.toggle span{font:400 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
+
+/* ---------- lists / tables ---------- */
+.list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);margin-bottom:10px}
+.item{display:flex;gap:12px;align-items:center;padding:13px 14px;border-top:1px solid var(--line);transition:background var(--t-fast);width:100%}
+.item:first-child{border-top:0}
+.item.click{cursor:pointer}.item.click:hover{background:var(--surface-2)}
+.item .main{flex:1;min-width:0}
+.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .s{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .r{text-align:right;flex:none}
+[hidden]{display:none!important}
+.find{margin:18px 0 0}
+.item.detail{display:block;background:var(--surface-2);animation:rise var(--t) var(--ease) both}
+.date{flex:none;width:44px;text-align:center;border:1px solid var(--line-2);border-radius:9px;padding:5px 0}
+.date b{display:block;font:700 17px/1 var(--display)}
+.date i{display:block;font:400 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:3px}
+.amt{font:700 15px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{text-align:right}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.empty{border:1px dashed var(--line-2);border-radius:var(--radius);padding:22px 16px;color:var(--muted);text-align:center;font-size:14px;margin-bottom:10px}
+.empty b{display:block;color:var(--ivory);font:400 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
+
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+.photos a{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface-3);border:1px solid var(--line)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--t) var(--ease)}
+.photos a:hover img{transform:scale(1.05)}
+
+/* progress ring */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--ivory) calc(var(--p)*1%),var(--surface-3) 0);transition:--p var(--t-slow) var(--ease)}
+.ring b{width:56px;height:56px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font:700 13px var(--mono)}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding:16px 4px 0}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.chart .b{width:100%;max-width:46px;position:relative;border-radius:6px 6px 2px 2px;background:var(--surface-3);border:1px solid var(--line-2);transform-origin:bottom;animation:grow var(--t-slow) var(--ease) both;animation-delay:calc(min(var(--i,0),12)*var(--stagger));overflow:hidden}
+.chart .b i{position:absolute;left:0;right:0;bottom:0;background:var(--ivory)}
+.chart .m{font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chart .x{font:700 10.5px var(--mono);color:var(--silver);white-space:nowrap}
+.wchart{display:block;width:100%;height:auto;margin-top:8px}
+.wchart rect{fill:var(--ivory);transform-box:fill-box;transform-origin:bottom;animation:grow var(--t-slow) var(--ease) both;animation-delay:calc(min(var(--i,0),12)*var(--stagger))}
+.wchart text{font:400 9px var(--mono);fill:var(--muted);text-anchor:middle}
+.wchart text.v{font-weight:700;fill:var(--silver)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;border:1px solid var(--line-3)}
+
+/* stars */
+.stars{display:inline-flex;gap:2px}
+.stars button{all:unset;cursor:pointer;font-size:26px;line-height:1;color:var(--dim);padding:2px 3px;transition:color var(--t-fast),transform var(--t-fast)}
+.stars button.on,.stars button:hover,.stars button:focus-visible{color:var(--ivory)}
+.stars button:active{transform:scale(.85)}
+.stars.ro{font-size:13px;letter-spacing:1px;color:var(--ivory)}
+
+/* ---------- sheet (bottom drawer on phones, modal on desktop) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:50;opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-bottom:0;
+  border-radius:18px 18px 0 0;padding:8px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform var(--t-slow) var(--ease),visibility 0s linear var(--t-slow);visibility:hidden}
+.sheet.on{transform:none;visibility:visible;transition:transform var(--t-slow) var(--ease)}
+.sheet .grip{width:38px;height:4px;border-radius:4px;background:var(--line-3);margin:4px auto 14px}
+.sheet .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+@media(min-width:720px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:16px;border-bottom:1px solid var(--line-2);
+    transform:translate(-50%,-46%) scale(.98);opacity:0;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease),visibility 0s linear var(--t)}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease)}
+  .sheet .grip{display:none}
+}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ivory);color:#000;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;border-radius:999px;
+  max-width:calc(100vw - 32px);text-align:center;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:#000;color:var(--ivory);border:1px solid var(--ivory)}
+
+/* ---------- phones / touch: 44px tap targets, long text wraps instead of scrolling sideways ---------- */
+body{overflow-wrap:anywhere;overflow-x:clip}
+@media (pointer:coarse),(max-width:719px){
+  button,.btn,button.sm,.btn.sm,button.quiet{min-height:44px}
+  nav.tabs button{display:inline-flex;align-items:center;min-height:44px}
+  .stars button{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
+  .toggle,.check{min-height:44px}
+  .top,main,nav.tabs{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+
+/* ---------- motion ---------- */
+.anim .in{animation:rise var(--t-slow) var(--ease) both;animation-delay:calc(min(var(--i,0),12)*var(--stagger))}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes shimmer{to{background-position:-200% 0}}
+.skel{border-radius:var(--radius);background:linear-gradient(90deg,var(--surface) 25%,var(--surface-3) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark" aria-hidden="true">FA</div>
+  <div class="brand">Fresh Arrival Turnovers<small>Guest-ready after every checkout.</small></div>
+  <div class="grow"></div>
+  <div id="topact"></div>
+</header>
+<div class="shell" id="shell">
+  <main id="app">
+    <div class="skel" style="height:34px;width:60%;margin:6px 0 18px"></div>
+    <div class="grid"><div class="skel" style="height:88px"></div><div class="skel" style="height:88px"></div><div class="skel" style="height:88px"></div></div>
+    <div class="skel" style="height:220px;margin-top:14px"></div>
+  </main>
+</div>
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbx3x2vbMvuiQrFthLAgrgJ1qhwnuJbOt_kk5efdK0dt0S7uR7z0RjA7tNBrykl3wsXT/exec";
+const HASH = new URLSearchParams(location.hash.slice(1));
+window.addEventListener('hashchange', () => location.reload());
+window.google = { script: { run: { withSuccessHandler: ok => ({ withFailureHandler: bad => ({
+  api: (token, action, args) => fetch(API_URL, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ token, action, args }) })
+    .then(r => r.json()).catch(() => ({ error: 'Could not connect. Check your internet and try again.' }))
+    .then(d => d.error ? bad(new Error(d.error)) : ok(d.result)) }) }) } } };
+
+const TOKEN = HASH.get('t') || '';
+const ACCEPT = HASH.get('accept') || '';
+const CARD = HASH.get('card') || '';
+let S = null;           // last data from the server
+let TAB = 'jobs';       // owner tab
+let LAST = '';          // last rendered page, so entry animations only play when it changes
+let OPEN = {};          // expanded items
+let FIND = {};          // owner search text per tab (Jobs, Homes)
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const q = v => esc(JSON.stringify(String(v == null ? '' : v)));  // a JS string literal safe inside an onclick="…"
+const money = n => { const v = Math.round(Number(n) || 0); return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString(); };
+const dt = ymd => new Date(ymd + 'T12:00:00');
+const day = ymd => ymd ? dt(ymd).toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' }) : '';
+const dateBox = ymd => ymd ? '<div class="date" aria-hidden="true"><b>' + dt(ymd).getDate() + '</b><i>' + dt(ymd).toLocaleDateString(undefined, { month:'short' }) + '</i></div>' : '';
+const todayStr = () => (S && S.today) || new Date().toLocaleDateString('en-CA');
+const rel = ymd => { if (!ymd) return ''; const n = Math.round((dt(ymd) - dt(todayStr())) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 0 ? 'In ' + n + ' days' : -n + ' days ago'; };
+const ago = iso => { if (!iso) return 'never'; const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 6e4)); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago'; };
+const addDays = (ymd, n) => { const d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const thumb = id => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600';
+const view = id => 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
+const photoGrid = ids => ids && ids.length ? '<div class="photos">' + ids.map((id, i) => '<a target="_blank" rel="noopener" href="' + view(id) + '"><img loading="lazy" alt="Photo ' + (i + 1) + '" src="' + thumb(id) + '"></a>').join('') + '</div>' : '';
+const stars = n => n ? '<span class="stars ro" aria-label="' + esc(n) + ' of 5 stars">' + '★★★★★'.slice(0, Math.round(n)) + '<span class="dim">' + '★★★★★'.slice(Math.round(n)) + '</span></span>' : '';
+const chip = (t, cls) => '<span class="chip ' + (cls || '') + '">' + esc(t) + '</span>';
+// s and act are trusted HTML built by callers; t is escaped
+const empty = (t, s, act) => '<div class="empty in"><b>' + esc(t) + '</b>' + (s || '') + (act ? '<div style="margin-top:12px">' + act + '</div>' : '') + '</div>';
+const kpi = (label, v, sub, i, isMoney) => '<div class="panel kpi in" style="--i:' + i + '"><div class="label">' + esc(label) + '</div><div class="v"' + (typeof v === 'number' ? ' data-count="' + v + '"' : '') + (isMoney ? ' data-money' : '') + '>' + (isMoney ? money(v) : esc(v)) + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+const STATUS = { Assigned: 'solid', Done: 'ghost', Offered: '', Open: 'warn', Cancelled: 'off', Pending: 'warn', Active: 'solid', Paused: 'off', Backup: '', Removed: 'off', Draft: 'warn', Sent: 'ghost', Skipped: 'off', Replied: 'solid', Won: 'solid', Lost: 'off', Resolved: 'ghost', 'Re-clean sent': 'ghost' };
+const statusChip = s => chip(s, STATUS[s] || '');
+const tel = p => 'tel:' + esc(String(p || '').replace(/[^\d+]/g, ''));
+
+function toast(msg, err) {
+  if (!msg) return;
+  const t = $('#toast'); t.setAttribute('aria-live', err ? 'assertive' : 'polite'); t.textContent = msg; t.className = 'on' + (err ? ' err' : '');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.className = err ? 'err' : '', err ? 6000 : 2600);
+}
+
+function run(action, args) {
+  return new Promise((ok, fail) => google.script.run
+    .withSuccessHandler(ok)
+    .withFailureHandler(e => { toast(e.message || String(e), true); fail({ shown: true, error: e, message: e && e.message || String(e) }); })
+    .api(TOKEN, action, args || {}));
+}
+
+/** Calls the server and re-renders with what it returns. Pass the button to show a spinner on it. */
+async function act(action, args, msg, btn) {
+  if (btn && btn.classList) btn.classList.add('busy');
+  try {
+    const r = await run(action, args);
+    if (r && r.role) { S = r; render(); }
+    if (r && r.notice) toast(r.notice, /^Not/.test(r.notice)); else toast(msg);
+    return r || true;
+  } catch (e) { if (!e || !e.shown) toast('Something went wrong. Reload the page.', true); return null; } finally { if (btn && btn.classList) btn.classList.remove('busy'); }
+}
+
+async function start() {
+  if (!TOKEN) { $('#app').innerHTML = '<h1>Private link needed</h1><p class="lede">Open the personal link we emailed you to see this page.</p>'; return; }
+  try {
+    if (ACCEPT) { try { const r = await run('accept', { jobId: ACCEPT }); toast(acceptMsg(r), !r.ok); } catch (e) { /* toast shown; still open the app */ } }
+    S = await run(CARD === 'ok' ? 'cardCheck' : 'load');
+    if (CARD === 'ok') toast(S.card && S.card.onFile ? 'Card saved ✓' : 'Card not saved yet');
+    render();
+  } catch (e) {
+    $('#app').innerHTML = '<h1>Can\'t open this page</h1><p class="lede">' + esc(e.message || e) + '</p>';
+  }
+}
+
+function render() {
+  const key = S.role + ':' + (S.role === 'owner' ? TAB : '');
+  const app = $('#app');
+  app.innerHTML = ({ owner: renderOwner, host: renderHost, cleaner: renderCleaner })[S.role]();
+  app.classList.toggle('anim', key !== LAST);
+  if (key !== LAST) { countUp(); if (LAST) window.scrollTo({ top: 0 }); }
+  LAST = key;
+  if (S.role === 'owner' && FIND[TAB]) find(FIND[TAB]);
+}
+
+/** Client-side search: every word must appear in the row (home, host, community, cleaner, status, date). */
+const matches = (text, query) => String(query || '').toLowerCase().split(/\s+/).filter(Boolean).every(w => String(text).toLowerCase().indexOf(w) !== -1);
+const findBox = ph => '<input type="search" class="find in" aria-label="Search" placeholder="' + esc(ph) + '" value="' + esc(FIND[TAB] || '') + '" oninput="find(this.value)">' +
+  '<p class="small muted" id="noFind" role="status" hidden>No matches. Clear the search to see everything.</p>';
+function find(v) {
+  FIND[TAB] = v; let shown = 0;
+  $$('#app .list .item, #app .panel.hot').forEach(el => {
+    // an open job's detail row follows its main row
+    el.hidden = el.classList.contains('detail') ? !!(el.previousElementSibling && el.previousElementSibling.hidden) : !matches(el.textContent, v);
+    if (!el.hidden && !el.classList.contains('detail')) shown++;
+  });
+  const n = $('#noFind'); if (n) n.hidden = !v.trim() || shown > 0;
+}
+
+/** Numbers tick up from 0 when a page opens. */
+function countUp() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('[data-count]').forEach(el => {
+    const end = Number(el.dataset.count), isM = el.hasAttribute('data-money'), dec = end % 1 ? 1 : 0, t0 = performance.now();
+    if (!end) return;
+    const step = t => { const p = Math.min(1, (t - t0) / 700), v = end * (1 - Math.pow(1 - p, 3)); el.textContent = isM ? money(v) : v.toFixed(dec); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+function copy(text, what) {
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast((what || 'Link') + ' copied'), () => prompt('Copy this:', text));
+}
+
+function formData(id) {
+  const o = {};
+  $$('#' + id + ' [name]').forEach(el => { o[el.name] = el.type === 'checkbox' ? (el.checked ? 'Yes' : '') : el.value; });
+  return o;
+}
+
+let LASTFOCUS = null;
+function openSheet(title, body, acts) {
+  const s = $('#sheet');
+  LASTFOCUS = document.activeElement;
+  s.innerHTML = '<div class="grip"></div><div class="row"><h1 id="sheetTitle" style="font-size:22px;margin:0">' + esc(title) + '</h1><button class="quiet" onclick="closeSheet()" aria-label="Close">✕</button></div>' +
+    '<div id="sheetBody">' + body + '</div>' + (acts ? '<div class="acts">' + acts + '</div>' : '');
+  s.scrollTop = 0;
+  s.classList.add('on'); $('#scrim').classList.add('on');
+  setTimeout(() => { const f = s.querySelector('textarea,input:not([type=checkbox]),select') || s.querySelector('button'); if (f) f.focus({ preventScroll: true }); }, 60);
+}
+function closeSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); if (LASTFOCUS && LASTFOCUS.focus) LASTFOCUS.focus({ preventScroll: true }); }
+document.addEventListener('keydown', e => {
+  const sheet = $('#sheet'), on = sheet.classList.contains('on');
+  if (e.key === 'Escape' && on) return closeSheet();
+  // clickable rows are divs with role=button: make Enter and Space work like a real button
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); return e.target.click(); }
+  // keep Tab inside the open sheet
+  if (e.key === 'Tab' && on) {
+    const f = Array.from(sheet.querySelectorAll('button:not(:disabled),a[href],input,select,textarea,[tabindex="0"]'));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (!sheet.contains(document.activeElement) || (e.shiftKey ? document.activeElement === first : document.activeElement === last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  }
+});
+
+/** f = [name, type, extra]. type: text | email | tel | number | url | date | textarea | select | toggle */
+function field(f, val) {
+  const name = f[0], type = f[1], x = f[2] || {};
+  const label = x.label || name, hint = x.hint ? '<em>' + esc(x.hint) + '</em>' : '';
+  val = val == null ? '' : val;
+  if (type === 'toggle') return '<label class="toggle"><input type="checkbox" name="' + esc(name) + '"' + (val === 'Yes' ? ' checked' : '') + '><span>' + esc(label) + '</span></label>';
+  let input;
+  if (type === 'textarea') input = '<textarea name="' + esc(name) + '" rows="' + (x.rows || 3) + '">' + esc(val) + '</textarea>';
+  else if (type === 'select') input = '<select name="' + esc(name) + '">' + x.options.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+  else input = '<input name="' + esc(name) + '" type="' + (type || 'text') + '" value="' + esc(val) + '"' + (x.list ? ' list="' + x.list + '"' : '') + (x.ph ? ' placeholder="' + esc(x.ph) + '"' : '') +
+    (type === 'number' ? ' inputmode="decimal"' : '') + '>';
+  return '<label class="f"><span>' + esc(label) + '</span>' + input + hint + '</label>';
+}
+const communityList = () => '<datalist id="communities">' + S.communities.map(c => '<option value="' + esc(c) + '">').join('') + '</datalist>';
+
+
+// ======================= OWNER =======================
+
+const OWNER_TABS = [['jobs', 'Jobs'], ['money', 'Money'], ['homes', 'Homes'], ['cleaners', 'Cleaners'], ['issues', 'Issues'], ['outbox', 'Outbox'], ['leads', 'Leads'], ['stats', 'Stats'], ['settings', 'Settings']];
+
+function renderOwner() {
+  const badge = {
+    jobs: S.upcoming.filter(j => j.status !== 'Assigned' && j.date <= addDays(todayStr(), 3)).length,
+    money: S.money.toCharge.length + S.money.payouts.length,
+    homes: S.properties.filter(p => p.Status === 'Pending').length,
+    cleaners: S.applications.length,
+    issues: S.issues.filter(i => i.Status === 'Open').length,
+    outbox: S.outbox.filter(o => o.Status === 'Draft').length,
+  };
+  $('#shell').classList.add('side');
+  if (!$('#ownerNav')) $('#shell').insertAdjacentHTML('afterbegin', '<nav class="tabs" id="ownerNav" aria-label="Sections"></nav>');
+  $('#ownerNav').innerHTML = OWNER_TABS.map(t => '<button class="' + (TAB === t[0] ? 'on' : '') + '" onclick="go(\'' + t[0] + '\')"' + (TAB === t[0] ? ' aria-current="page"' : '') + '>' +
+    t[1] + (badge[t[0]] ? '<span class="n" aria-label="' + badge[t[0]] + ' waiting">' + badge[t[0]] + '</span>' : '') + '</button>').join('');
+  $('#topact').innerHTML = '<button class="ghost sm" onclick="act(\'syncNow\',{},\'Calendars synced\',this)" title="Read every calendar now and send offers">↻ Sync</button>';
+  return ({ jobs: ownerJobs, money: ownerMoney, homes: ownerHomes, cleaners: ownerCleaners, issues: ownerIssues, outbox: ownerOutbox, leads: ownerLeads, stats: ownerStats, settings: ownerSettings })[TAB]();
+}
+function go(t) {
+  TAB = t; OPEN = {}; render();
+  const b = $('#ownerNav .on'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+
+function ownerJobs() {
+  const t = todayStr(), hr = new Date().getHours();
+  const need = S.upcoming.filter(j => j.status !== 'Assigned');
+  const week = S.upcoming.filter(j => j.date <= addDays(t, 6));
+  let h = '<p class="label in">' + esc(day(t)) + '</p><h1 class="in">' + (hr < 12 ? 'Good morning.' : hr < 18 ? 'Good afternoon.' : 'Good evening.') + '</h1><p class="lede in">' +
+    (need.length ? need.length + ' upcoming turnover' + (need.length > 1 ? 's' : '') + ' still need a cleaner.' : S.upcoming.length ? 'Every upcoming turnover has a cleaner.' : 'No turnovers scheduled yet.') + '</p>';
+  h += '<div class="grid" style="margin-top:16px">' +
+    kpi('Next 7 days', week.length, week.filter(j => j.status === 'Assigned').length + ' booked', 0) +
+    kpi('Need a cleaner', need.length, need.filter(j => j.date <= addDays(t, 1)).length + ' within 24h', 1) +
+    kpi('Profit · month', S.money.monthProfit, S.money.monthJobs + ' cleans · ' + money(S.money.monthRevenue) + ' revenue', 2, true) +
+    kpi('To charge', S.money.toChargeTotal, S.money.toCharge.length + ' job(s)', 3, true) + '</div>';
+  if (S.upcoming.length || S.recentDone.length) h += findBox('Search home, cleaner, status…');
+  if (need.length) h += '<h2>Needs a cleaner</h2><div class="list in">' + need.map(jobRow).join('') + '</div>';
+  const booked = S.upcoming.filter(j => j.status === 'Assigned');
+  h += '<h2>Booked</h2>' + (booked.length ? '<div class="list in">' + booked.map(jobRow).join('') + '</div>' : empty('Nothing booked yet', 'Offers go out automatically once homes have calendars.', '<button class="ghost sm" onclick="go(\'homes\')">Go to Homes</button>'));
+  h += '<div class="row tight in" style="margin-top:14px;justify-content:flex-start"><button class="ghost" onclick="addJobSheet()">+ One-off job</button><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(S.sheet) + '">Spreadsheet ↗</a></div>';
+  if (S.recentDone.length) h += '<h2>Recently done</h2><div class="list in">' + S.recentDone.slice(0, 10).map(jobRow).join('') + '</div>';
+  return h;
+}
+
+function jobRow(j) {
+  const open = OPEN[j.id];
+  let h = '<div class="item click" role="button" tabindex="0" aria-expanded="' + !!open + '" onclick="toggle(' + q(j.id) + ')">' + dateBox(j.date) +
+    '<div class="main"><div class="t">' + esc(j.home) + '</div><div class="s">' + esc(rel(j.date)) + ' · ' + esc(j.cleaner || (j.status === 'Offered' ? 'Offered · round ' + j.round : 'No cleaner')) +
+    (j.sameDay ? ' · same-day' : '') + (j.rating ? ' · ' + esc(j.rating) + '★' : '') + '</div></div>' +
+    '<div class="r">' + statusChip(j.status) + '<div class="amt small" style="margin-top:4px">' + money(j.host) + '</div></div></div>';
+  if (!open) return h;
+  h += '<div class="item detail"><div class="row small muted"><span>Host ' + money(j.host) + ' · cleaner ' + money(j.pay) + ' · profit ' + money(j.host - j.pay) + '</span><span>' + esc(j.id) + '</span></div>' +
+    (j.notes ? '<p class="small muted">' + esc(j.notes) + '</p>' : '') + (j.issues ? '<p class="small">⚠ ' + esc(j.issues) + '</p>' : '') + (j.feedback ? '<p class="small">“' + esc(j.feedback) + '”</p>' : '');
+  if (j.status === 'Done') return h + photoGrid(j.photoIds) + '<p class="small muted">' + j.photos + ' photos · ' + (j.charged ? 'charged' : 'not charged') + ' · ' + (j.paid ? 'cleaner paid' : 'cleaner unpaid') + '</p></div>';
+  return h + '<div class="row tight" style="margin-top:10px"><select id="as' + esc(j.id) + '" aria-label="Cleaner" style="flex:1;min-width:150px"><option value="">Assign a cleaner…</option>' +
+    S.cleaners.filter(c => c.Status === 'Active' || c.Status === 'Backup').map(c => '<option value="' + esc(c.ID) + '"' + (c.ID === j.cleanerId ? ' selected' : '') + '>' + esc(c.Name) + (c.Lead === 'Yes' ? ' (Lead)' : '') + (c.Status === 'Backup' ? ' (backup)' : '') + '</option>').join('') +
+    '</select><button class="sm" onclick="assign(' + q(j.id) + ',this)">Assign</button></div>' +
+    '<div class="row tight" style="margin-top:8px;justify-content:flex-start"><button class="ghost sm" onclick="raisePay(' + q(j.id) + ',' + (Number(j.pay) || 0) + ',this)">Raise pay</button>' +
+    '<button class="quiet sm" onclick="if(confirm(\'Cancel this turnover? The cleaner is told.\'))act(\'cancelJob\',{jobId:' + q(j.id) + '},\'Cancelled\',this)">Cancel job</button></div></div>';
+}
+function toggle(id) { OPEN[id] = !OPEN[id]; render(); }
+function assign(id, btn) {
+  const c = $('#as' + id).value;
+  if (!c) return toast('Pick a cleaner first', true);
+  act('assign', { jobId: id, cleanerId: c }, 'Assigned · cleaner emailed', btn);
+}
+function raisePay(id, pay, btn) {
+  const n = prompt('New cleaner pay for this job ($). If nobody has it yet, it is re-offered to everyone eligible:', pay + 15);
+  if (n !== null && n !== '') act('setPay', { jobId: id, pay: n }, 'Pay updated', btn);
+}
+function addJobSheet() {
+  const homes = S.properties.filter(p => p.Status === 'Active');
+  if (!homes.length) return toast('Approve a home first', true);
+  openSheet('One-off turnover', '<div id="fJob"><label class="f"><span>Home</span><select name="propertyId">' + homes.map(p => '<option value="' + esc(p.ID) + '">' + esc(p['Property name']) + '</option>').join('') + '</select></label>' +
+    field(['date', 'date', { label: 'Date' }], addDays(todayStr(), 1)) + '<p class="small muted">For homes without a calendar link, deep cleans or owner stays. Offers go out right away.</p></div>',
+    '<button onclick="act(\'addJob\',formData(\'fJob\'),\'Job added · offers sent\',this).then(r=>r&&closeSheet())">Add job</button>');
+}
+
+function ownerMoney() {
+  const m = S.money;
+  const homeName = id => (S.properties.filter(p => p.ID === id)[0] || {})['Property name'] || id;
+  let h = '<p class="label in">Money</p><h1 class="in">' + money(m.monthProfit) + ' profit</h1><p class="lede in">This month so far, from ' + m.monthJobs + ' finished turnover' + (m.monthJobs === 1 ? '' : 's') + '.</p>';
+  h += '<div class="grid" style="margin-top:16px">' + kpi('Revenue', m.monthRevenue, 'this month', 0, true) + kpi('Profit', m.monthProfit, 'after cleaner pay', 1, true) +
+    kpi('To charge', m.toChargeTotal, m.toCharge.length + ' job(s)', 2, true) + kpi('Payouts due', m.payoutTotal, m.payouts.length + ' cleaner(s)', 3, true) + '</div>';
+  h += '<h2>1 · Charge hosts</h2>';
+  if (!m.toCharge.length) h += empty('All caught up', 'Finished jobs show up here until the host is charged.');
+  else {
+    h += '<div class="list in" id="charge">' + m.toCharge.map(j => '<label class="item click"><input type="checkbox" class="box" value="' + esc(j.id) + '" checked>' +
+      '<div class="main"><div class="t">' + esc(homeName(j.home)) + '</div><div class="s">' + esc(day(j.date)) + ' · ' + (j.card ? 'card on file' : 'no card on file') + '</div></div><div class="amt">' + money(j.amount) + '</div></label>').join('') + '</div>';
+    h += '<div class="row tight in" style="justify-content:flex-start">' + (S.stripe ? '<button onclick="chargeSel(this)">Charge with Stripe</button>' : '') +
+      '<button class="' + (S.stripe ? 'ghost' : '') + '" onclick="markSel(\'charge\',\'markCharged\',this)">Mark charged</button></div>' +
+      '<p class="small muted">' + (S.stripe ? 'Stripe charges the saved card. A double tap never double-charges.' : 'Charge in Square, then tap Mark charged. One-tap Stripe charging turns on when you add a key (install guide).') + '</p>';
+  }
+  h += '<h2>2 · Friday payouts</h2>';
+  if (!m.payouts.length) h += empty('Nobody owed', 'Cleaners appear here once the host has been charged.');
+  else h += '<div class="list in">' + m.payouts.map(p => '<div class="item"><div class="main"><div class="t">' + esc(p.name) + '</div><div class="s">' + p.jobs + ' job(s) · Zelle ' + esc(p.phone || '') + '</div></div>' +
+    '<div class="amt">' + money(p.amount) + '</div><button class="sm" onclick="act(\'markPaid\',{jobIds:' + esc(JSON.stringify(p.jobIds)) + '},\'Marked paid\',this)">Paid</button></div>').join('') + '</div>';
+  return h;
+}
+function checked(sel) { return $$('#' + sel + ' input:checked').map(x => x.value); }
+function markSel(sel, action, btn) { const ids = checked(sel); if (!ids.length) return toast('Tick at least one', true); act(action, { jobIds: ids }, 'Saved', btn); }
+function chargeSel(btn) { const ids = checked('charge'); if (!ids.length) return toast('Tick at least one', true); if (confirm('Charge ' + ids.length + ' job(s) to the saved cards now?')) act('charge', { jobIds: ids }, '', btn); }
+
+const PROP_FIELDS = [['Status', 'select', { options: ['Pending', 'Active', 'Paused', 'Removed'] }], ['Property name'], ['Host name'], ['Host email', 'email'], ['Host phone', 'tel'],
+  ['Address'], ['Community', 'text', { list: 'communities' }], ['Beds', 'number'], ['Baths', 'number'], ['Laundry', 'toggle', { label: 'Laundry on-site (+$30)' }],
+  ['Custom price', 'number', { hint: 'Only for 9+ bedrooms or special deals. Overrides the price table.' }], ['Calendar URL', 'url', { hint: 'Airbnb/VRBO export link (.ics)' }],
+  ['Access notes', 'textarea', { hint: 'Door code, lockbox, supplies. Only the booked cleaner sees this.' }],
+  ['Checkout time', 'text', { ph: '10:00' }], ['Checkin time', 'text', { ph: '16:00' }], ['Licensed', 'text', { label: 'DBPR licensed?' }], ['Notes', 'textarea']];
+
+function ownerHomes() {
+  const pend = S.properties.filter(p => p.Status === 'Pending'), rest = S.properties.filter(p => p.Status !== 'Pending');
+  const active = rest.filter(p => p.Status === 'Active').length;
+  let h = '<p class="label in">Homes</p><h1 class="in">' + active + ' active home' + (active === 1 ? '' : 's') + '</h1>';
+  if (S.properties.length) h += findBox('Search home, host, community, status…');
+  if (pend.length) h += '<h2>Waiting for you</h2>' + pend.map((p, i) => '<div class="panel hot in" style="--i:' + i + '"><div class="row"><div style="min-width:0"><div style="font-weight:700">' + esc(p['Property name']) + '</div>' +
+    '<div class="small muted">' + esc(p['Host name']) + ' · ' + esc(p.Community) + ' · ' + esc(p.Beds) + 'bd · licensed: ' + esc(p.Licensed || '?') + '</div>' + (p.Notes ? '<div class="small dim">' + esc(p.Notes) + '</div>' : '') + '</div>' +
+    '<div class="row tight"><button class="ghost sm" onclick="editHome(' + q(p.ID) + ')">Edit</button><button class="sm" onclick="act(\'approveProperty\',{id:' + q(p.ID) + '},\'Approved · host emailed\',this)">Approve</button></div></div></div>').join('');
+  h += '<h2>All homes</h2>' + (rest.length ? '<div class="list in">' + rest.map(p => '<div class="item click" role="button" tabindex="0" onclick="editHome(' + q(p.ID) + ')"><div class="main"><div class="t">' + esc(p['Property name']) + '</div>' +
+    '<div class="s">' + esc(p['Host name']) + ' · ' + esc(p.Community) + ' · ' + esc(p.Beds) + 'bd · ' + (p['Calendar URL'] ? 'synced ' + ago(p['Last sync']) : 'no calendar') + (p['Card on file'] === 'Yes' ? ' · card ✓' : '') + '</div></div>' +
+    statusChip(p.Status) + '</div>').join('') + '</div>' : empty('No homes yet', 'Quote-form requests appear here for approval.', '<button class="ghost sm" onclick="go(\'leads\')">Find hosts in Leads</button>'));
+  return h + '<div class="row in" style="margin-top:14px;justify-content:flex-start"><button class="ghost" onclick="editHome()">+ Add a home by hand</button></div>';
+}
+function editHome(id) {
+  const p = S.properties.filter(x => x.ID === id)[0] || { Status: 'Pending' };
+  openSheet(p.ID ? p['Property name'] : 'New home', '<div id="fHome">' + PROP_FIELDS.map(f => field(f, p[f[0]])).join('') + '</div>' +
+    (p.portal ? '<hr><div class="row"><span class="small muted">Host portal link</span><button class="ghost sm" onclick="copy(' + q(p.portal) + ',\'Portal link\')">Copy</button></div>' : '') + communityList(),
+    '<button onclick="saveHome(' + q(p.ID || '') + ',this)">Save</button>' + (p.ID && p.Status === 'Pending' ? '<button class="ghost" onclick="act(\'approveProperty\',{id:' + q(p.ID) + '},\'Approved · host emailed\',this).then(r=>r&&closeSheet())">Approve</button>' : ''));
+}
+function saveHome(id, btn) { const d = formData('fHome'); if (id) d.ID = id; act('saveProperty', d, 'Home saved', btn).then(r => r && closeSheet()); }
+
+const CLEANER_FIELDS = [['Status', 'select', { options: ['Active', 'Backup', 'Paused', 'Removed'], hint: 'Active get offers first. Backups after a few hours or the day before.' }], ['Name'], ['Phone', 'tel'],
+  ['Email', 'email', { hint: 'Offers go by email. No email = you get their link to text.' }], ['Communities', 'text', { hint: 'Comma-separated. Empty = everywhere.' }],
+  ['Lead', 'toggle', { label: 'Lead Cleaner (+$25 emergency fills)' }], ['Notes', 'textarea', { hint: 'ID checked? Insurance? Call notes.' }]];
+
+function ownerCleaners() {
+  const n = s => S.cleaners.filter(c => c.Status === s).length;
+  let h = '<p class="label in">Cleaners</p><h1 class="in">' + n('Active') + ' active · ' + n('Backup') + ' backup</h1><p class="lede in">Goal: 3 cleaners + 2 backups per community before taking hosts.</p>';
+  if (S.applications.length) h += '<h2>New applications</h2>' + S.applications.map((a, i) => '<div class="panel hot in" style="--i:' + i + '"><div class="row"><div style="min-width:0"><div style="font-weight:700">' + esc(a.Name) + '</div>' +
+    '<div class="small muted">' + esc(a.Phone) + ' · ' + esc(a.Communities || a.Area) + '</div><div class="small dim">Supplies: ' + esc(a.Supplies) + ' · Car: ' + esc(a.Car) + ' · Insurance: ' + esc(a.Insurance) + ' · ' + esc(a.Languages) + '</div></div>' +
+    '<div class="row tight"><a class="btn ghost sm" href="' + tel(a.Phone) + '">Call</a><button class="sm" onclick="editCleaner(null,' + i + ')">Add</button></div></div></div>').join('');
+  h += '<h2>Team</h2>' + (S.cleaners.length ? '<div class="list in">' + S.cleaners.map(c => '<div class="item click" role="button" tabindex="0" onclick="editCleaner(' + q(c.ID) + ')"><div class="main"><div class="t">' + esc(c.Name) + (c.Lead === 'Yes' ? ' ' + chip('Lead', 'ghost') : '') + '</div>' +
+    '<div class="s">' + esc(c.Communities || 'All areas') + ' · ' + c.done + ' done' + (Number(c['No-shows']) ? ' · ' + esc(c['No-shows']) + ' late drops' : '') + (c.Email ? '' : ' · no email') + '</div></div>' + statusChip(c.Status) + '</div>').join('') + '</div>' :
+    empty('No cleaners yet', 'Applications from the hiring form appear above. Call, check ID + insurance, then add.'));
+  return h + '<div class="row in" style="margin-top:14px;justify-content:flex-start"><button class="ghost" onclick="editCleaner()">+ Add a cleaner</button></div>';
+}
+function editCleaner(id, appIdx) {
+  const a = appIdx != null ? S.applications[appIdx] : null;
+  const c = S.cleaners.filter(x => x.ID === id)[0] || (a ? { Status: 'Active', Name: a.Name, Phone: a.Phone, Email: a.Email, Communities: a.Communities, Notes: 'Area: ' + a.Area + '. Languages: ' + a.Languages + '. Insurance: ' + a.Insurance + '.' } : { Status: 'Active' });
+  openSheet(c.ID ? c.Name : 'Add cleaner', '<div id="fCl">' + CLEANER_FIELDS.map(f => field(f, c[f[0]])).join('') + '</div>' +
+    (c.app ? '<hr><div class="row"><span class="small muted">Their app link</span><button class="ghost sm" onclick="copy(' + q(c.app) + ',\'App link\')">Copy</button></div>' : '<p class="small muted">Saving emails them their app link (English / Español / Português).</p>'),
+    '<button onclick="saveCl(' + q(c.ID || '') + ',this)">Save</button>');
+}
+function saveCl(id, btn) { const d = formData('fCl'); if (id) d.ID = id; act('saveCleaner', d, 'Cleaner saved', btn).then(r => r && closeSheet()); }
+
+function ownerIssues() {
+  const open = S.issues.filter(i => i.Status === 'Open'), rest = S.issues.filter(i => i.Status !== 'Open');
+  let h = '<p class="label in">Issues</p><h1 class="in">' + (open.length ? open.length + ' open' : 'All clear') + '</h1><p class="lede in">Damage, restock, lost & found and host complaints. Urgent ones already reached the host by email.</p>';
+  const card = (i, k) => '<div class="panel ' + (i.Status === 'Open' ? 'hot' : '') + ' in" style="--i:' + k + '"><div class="row"><div>' + chip(i.Type, i.Status === 'Open' && (i.Type === 'Complaint' || i.Type === 'Damage') ? 'warn' : '') +
+    ' <span class="small muted">' + esc(i.home) + ' · ' + esc(i.From) + ' · ' + esc(ago(i.Created)) + '</span></div>' + statusChip(i.Status) + '</div>' +
+    '<p style="margin:10px 0 0">' + esc(i.Note) + '</p>' + photoGrid(i.photos) +
+    (i.Status === 'Open' ? '<div class="row tight" style="margin-top:12px;justify-content:flex-start">' + (i.Type === 'Complaint' ? '<button class="sm" onclick="if(confirm(\'Book the same cleaner back today at no charge to the host?\'))act(\'reclean\',{id:' + q(i.ID) + '},\'Re-clean booked · host told\',this)">Send re-clean</button>' : '') +
+      '<button class="ghost sm" onclick="act(\'resolveIssue\',{id:' + q(i.ID) + '},\'Resolved\',this)">Resolve</button></div>' : '') + '</div>';
+  h += '<h2>Open</h2>' + (open.length ? open.map(card).join('') : empty('Nothing open', 'Cleaners report issues from their app; hosts from their portal.'));
+  if (rest.length) h += '<h2>Last 14 days</h2>' + rest.map(card).join('');
+  return h;
+}
+
+function setting(k) { return ((S.settings || []).filter(s => s.key === k)[0] || {}).value || ''; }
+
+function ownerOutbox() {
+  const drafts = S.outbox.filter(o => o.Status === 'Draft'), rest = S.outbox.filter(o => o.Status !== 'Draft');
+  let h = '<p class="label in">Outbox</p><h1 class="in">' + (drafts.length ? drafts.length + ' to approve' : 'Nothing to approve') + '</h1>' +
+    '<p class="lede in">Review requests, win-backs and lead emails wait here for your tap. Nothing in this tab sends without you' + (setting('Auto-send review & win-back emails') === 'Yes' ? ' (except reviews and win-backs: auto-send is on in Settings)' : '') + '.</p>';
+  h += '<div class="row tight in" style="margin-top:12px;justify-content:flex-start">' + (drafts.length > 1 ? '<button onclick="if(confirm(\'Send all ' + drafts.length + ' drafts?\'))act(\'sendOutbox\',{ids:' + esc(JSON.stringify(drafts.map(o => o.ID))) + '},\'Sent\',this)">Send all</button>' : '') +
+    '<button class="ghost" onclick="act(\'runGrowth\',{},\'Checked for new drafts\',this)">Check for new drafts</button></div>';
+  h += '<h2>Drafts</h2>' + (drafts.length ? drafts.map((o, i) => '<div class="panel hot in" style="--i:' + i + '"><div class="row">' + chip(o.Type) + '<span class="small muted">to ' + esc(o.To) + '</span></div>' +
+    '<div style="font-weight:700;margin-top:10px">' + esc(o.Subject) + '</div><p class="small muted" style="white-space:pre-wrap;max-height:4.6em;overflow:hidden;margin:6px 0 0">' + esc(o.Body) + '</p>' +
+    '<div class="row tight" style="margin-top:12px;justify-content:flex-start"><button class="sm" onclick="act(\'sendOutbox\',{ids:[' + q(o.ID) + ']},\'Sent\',this)">Send</button>' +
+    '<button class="ghost sm" onclick="editOut(' + q(o.ID) + ')">Read · edit</button><button class="quiet sm" onclick="act(\'skipOutbox\',{ids:[' + q(o.ID) + ']},\'Skipped\',this)">Skip</button></div></div>').join('') :
+    empty('No drafts', 'Every evening TurnoverOS drafts review requests after ' + esc(setting('Ask for review after jobs')) + ' good cleans, win-backs after ' + esc(setting('Win-back after days')) + ' quiet days, and lead follow-ups.' +
+      (setting('Google review link') ? '' : '<br><br>Add your Google review link in Settings to turn on review requests.')));
+  if (rest.length) h += '<h2>History</h2><div class="list in">' + rest.map(o => '<div class="item"><div class="main"><div class="t">' + esc(o.Subject) + '</div><div class="s">' + esc(o.Type) + ' · ' + esc(o.To) + ' · ' + esc(ago(o.Sent || o.Created)) + '</div></div>' + statusChip(o.Status) + '</div>').join('') + '</div>';
+  return h;
+}
+function editOut(id) {
+  const o = S.outbox.filter(x => x.ID === id)[0];
+  openSheet('Email draft', '<div id="fOut">' + field(['to', 'email', { label: 'To' }], o.To) + field(['subject', 'text', { label: 'Subject' }], o.Subject) +
+    field(['body', 'textarea', { label: 'Message', rows: 12 }], o.Body) + '</div>',
+    '<button onclick="saveOut(' + q(id) + ',true,this)">Save & send</button><button class="ghost" onclick="saveOut(' + q(id) + ',false,this)">Save draft</button>');
+}
+async function saveOut(id, send, btn) {
+  const d = formData('fOut'); d.id = id;
+  const r = await act('editOutbox', d, send ? '' : 'Draft saved', btn);
+  const sent = r && send ? await act('sendOutbox', { ids: [id] }, 'Sent', btn) : r;
+  if (sent) closeSheet();  // keep the sheet open if sending failed
+}
+
+const LEAD_FIELDS = [['Status', 'select', { options: ['New', 'Emailed', 'Followed up', 'Replied', 'Won', 'Lost'] }], ['Company', 'text', { label: 'Company / host' }], ['Contact'], ['Email', 'email'], ['Phone', 'tel'],
+  ['Source', 'text', { ph: 'FB group, referral, website…' }], ['Homes', 'number', { label: 'How many homes' }], ['Area', 'text', { list: 'communities' }], ['Notes', 'textarea']];
+const LEAD_ORDER = ['Replied', 'New', 'Emailed', 'Followed up', 'Won', 'Lost'];
+
+function ownerLeads() {
+  const L = S.leads.slice().sort((a, b) => LEAD_ORDER.indexOf(a.Status) - LEAD_ORDER.indexOf(b.Status));
+  const n = s => S.leads.filter(l => l.Status === s).length;
+  let h = '<p class="label in">Leads</p><h1 class="in">' + S.leads.length + ' in the pipeline</h1><p class="lede in">Property managers and hosts to win. Intro emails are drafted into the Outbox; one follow-up is drafted after ' + esc(setting('Lead follow-up after days')) + ' quiet days.</p>';
+  h += '<div class="grid" style="margin-top:16px">' + kpi('New', n('New'), 'not contacted', 0) + kpi('Emailed', n('Emailed') + n('Followed up'), 'waiting on reply', 1) + kpi('Replied', n('Replied'), 'call them', 2) + kpi('Won', n('Won'), 'now customers', 3) + '</div>';
+  h += '<h2>Pipeline</h2>' + (L.length ? '<div class="list in">' + L.map(l => '<div class="item click" role="button" tabindex="0" onclick="editLead(' + q(l.ID) + ')"><div class="main"><div class="t">' + esc(l.Company || l.Contact) + '</div>' +
+    '<div class="s">' + esc([l.Contact, l.Homes ? l.Homes + ' homes' : '', l.Area, l['Last contact'] ? 'last contact ' + l['Last contact'] : ''].filter(Boolean).join(' · ') || 'no details yet') + '</div></div>' + statusChip(l.Status) + '</div>').join('') + '</div>' :
+    empty('No leads yet', 'Add one, or import "Hosts Pipeline.csv" (5 property managers are already in it).'));
+  return h + '<div class="row tight in" style="margin-top:14px;justify-content:flex-start"><button class="ghost" onclick="editLead()">+ Add lead</button><button class="ghost" onclick="importSheet()">Import CSV</button></div>';
+}
+function editLead(id) {
+  const l = S.leads.filter(x => x.ID === id)[0] || { Status: 'New' };
+  openSheet(l.ID ? (l.Company || l.Contact) : 'New lead', '<div id="fLead">' + LEAD_FIELDS.map(f => field(f, l[f[0]])).join('') + '</div>' + communityList() +
+    '<p class="small muted">Never pitch hosts through Airbnb messages. Use email, Facebook groups, phone and referrals.</p>',
+    '<button onclick="saveLead(' + q(l.ID || '') + ',this)">Save</button>' + (l.ID && l.Email ? '<button class="ghost" onclick="act(\'draftLead\',{id:' + q(l.ID) + '},\'Intro drafted · see Outbox\',this).then(r=>r&&closeSheet())">Draft intro email</button>' : '') +
+    (l.Phone ? '<a class="btn ghost" href="' + tel(l.Phone) + '">Call</a>' : ''));
+}
+function saveLead(id, btn) { const d = formData('fLead'); if (id) d.ID = id; act('saveLead', d, 'Lead saved', btn).then(r => r && closeSheet()); }
+function importSheet() {
+  openSheet('Import leads', '<p class="small muted">Pick "Hosts Pipeline.csv" (or any CSV with a header row), or paste its contents. Names already in Leads are skipped.</p>' +
+    '<label class="f"><span>CSV file</span><input type="file" accept=".csv,text/csv" onchange="this.files[0]&&this.files[0].text().then(t=>$(\'#csv\').value=t)"></label>' +
+    field(['csv', 'textarea', { label: '…or paste', rows: 8 }], '').replace('<textarea', '<textarea id="csv"'),
+    '<button onclick="act(\'importLeads\',{csv:$(\'#csv\').value},\'\',this).then(r=>r&&closeSheet())">Import</button>');
+}
+
+function ownerStats() {
+  const st = S.stats, max = Math.max(1, ...st.months.map(m => m.revenue));
+  const mname = k => new Date(k + '-15T12:00:00').toLocaleDateString(undefined, { month: 'short' });
+  let h = '<p class="label in">Stats</p><h1 class="in">' + money(st.allTime.profit) + ' all-time profit</h1><p class="lede in">' + st.allTime.jobs + ' turnovers · ' + money(st.allTime.revenue) + ' revenue' + (st.allTime.rating ? ' · ' + st.allTime.rating + '★ average' : '') + '</p>';
+  h += '<h2>Last 6 months</h2><div class="panel in"><div class="chart" role="img" aria-label="Revenue and profit, last 6 months">' + st.months.map((m, i) => '<div class="c"><span class="x">' + (m.revenue ? money(m.profit) : '') + '</span>' +
+    '<div class="b" style="--i:' + i + ';height:' + Math.max(2, m.revenue / max * 100) + '%"><i style="height:' + (m.revenue ? Math.max(0, m.profit / m.revenue * 100) : 0) + '%"></i></div><span class="m">' + mname(m.month) + '</span></div>').join('') + '</div>' +
+    '<div class="legend"><span><i style="background:var(--surface-3)"></i>Revenue</span><span><i style="background:var(--ivory)"></i>Profit</span></div></div>';
+  // Inline SVG bars, one per week; negative profit draws as an empty bar.
+  const wbars = (key, fmt, label) => '<p class="label" style="margin-top:14px">' + label + '</p><svg class="wchart" viewBox="0 0 320 132" role="img" aria-label="' + label + ': ' + st.weeks.map(w => wname(w.week) + ' ' + esc(fmt(w[key]))).join(', ') + '">' +
+    st.weeks.map((w, i, a) => { const top = Math.max(1, ...a.map(x => x[key])), hgt = Math.max(0, w[key]) / top * 90, x = i * 40 + 8;
+      return '<rect style="--i:' + i + '" x="' + x + '" y="' + (106 - hgt) + '" width="24" height="' + hgt + '" rx="3"/>' + '<text class="v" x="' + (x + 12) + '" y="' + (100 - hgt) + '">' + (w[key] ? esc(fmt(w[key])) : '') + '</text><text x="' + (x + 12) + '" y="124">' + wname(w.week) + '</text>'; }).join('') + '</svg>';
+  const wname = k => esc(k.slice(5).replace('-', '/'));
+  if (st.weeks) h += '<h2>Last 8 weeks</h2><div class="panel in">' + wbars('jobs', String, 'Jobs per week') + wbars('profit', money, 'Profit per week') + '</div>';
+  const tbl = (cols, rows) => '<div class="scroll-x in"><table class="tbl"><thead><tr>' + cols.map(c => '<th class="' + (c[2] || '') + '">' + c[0] + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + cols.map(c => '<td class="' + (c[2] || '') + '">' + c[1](r) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  h += '<h2>Cleaners</h2>' + (st.cleaners.length ? tbl([['Name', r => esc(r.name)], ['Jobs', r => esc(r.jobs), 'n'], ['Earned', r => money(r.earned), 'n'], ['Rating', r => r.rating ? esc(r.rating) + '★' : '—', 'n'],
+    ['Accepts in', r => r.acceptHrs !== '' ? esc(r.acceptHrs) + 'h' : '—', 'n'], ['Late drops', r => esc(r.drops), 'n']], st.cleaners) : empty('No cleaners yet', 'Numbers appear after their first finished turnover.', '<button class="ghost sm" onclick="go(\'cleaners\')">Go to Cleaners</button>'));
+  h += '<h2>Homes</h2>' + (st.homes.length ? tbl([['Home', r => esc(r.name)], ['Jobs', r => esc(r.jobs), 'n'], ['Revenue', r => money(r.revenue), 'n'], ['Profit', r => money(r.profit), 'n'], ['Rating', r => r.rating ? esc(r.rating) + '★' : '—', 'n']], st.homes) : empty('No active homes yet', 'Numbers appear after the first finished turnover.', '<button class="ghost sm" onclick="go(\'homes\')">Go to Homes</button>'));
+  return h;
+}
+
+const YES_NO = ['Auto-charge with Stripe', 'Auto-send review & win-back emails'];
+function ownerSettings() {
+  let h = '<p class="label in">Settings</p><h1 class="in">Settings</h1><p class="lede in">Change how TurnoverOS runs without touching code. Prices live in Forms Setup.gs.</p>';
+  h += '<div class="panel in" id="fSet" style="margin-top:16px">' + S.settings.map(s => YES_NO.indexOf(s.key) !== -1 ?
+    field([s.key, 'select', { options: ['No', 'Yes'], hint: s.help }], s.value) : field([s.key, /^\d+$/.test(s.value) ? 'number' : 'text', { hint: s.help }], s.value)).join('') +
+    '<div style="margin-top:18px"><button onclick="act(\'saveSettings\',formData(\'fSet\'),\'Settings saved\',this)">Save settings</button></div></div>';
+  h += '<h2>Connections</h2><div class="list in">' +
+    '<div class="item"><div class="main"><div class="t">Stripe</div><div class="s">' + (S.stripe ? 'Connected · card saving and one-tap charging are on' : 'Not connected · hosts use your Square link') + '</div></div>' + chip(S.stripe ? 'On' : 'Off', S.stripe ? 'solid' : 'off') + '</div>' +
+    '<div class="item"><div class="main"><div class="t">Calendar feed</div><div class="s">Every turnover in your phone\'s calendar</div></div><button class="ghost sm" onclick="copy(' + q(S.feed) + ',\'Feed link\')">Copy</button></div>' +
+    '<div class="item"><div class="main"><div class="t">Operations spreadsheet</div><div class="s">The database behind all of this</div></div><a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(S.sheet) + '">Open ↗</a></div>' +
+    '<div class="item"><div class="main"><div class="t">This dashboard</div><div class="s">Keep this link private: it runs the business</div></div><button class="ghost sm" onclick="copy(location.href,\'Dashboard link\')">Copy</button></div></div>';
+  return h;
+}
+
+
+// ======================= HOST =======================
+
+function renderHost() {
+  $('#topact').innerHTML = S.phone ? '<a class="btn ghost sm" href="' + tel(S.phone) + '">Call us</a>' : '';
+  const next = S.upcoming[0];
+  let h = '<p class="label in">Your homes</p><h1 class="in">Hi ' + esc(S.name) + '.</h1><p class="lede in">' +
+    (next ? 'Next turnover: <b>' + esc(day(next.date)) + '</b> · ' + esc(next.status) + '.' : 'No upcoming turnovers yet' + (S.homes.some(x => !x.calendar) ? '. Connect your calendar below and we schedule every checkout automatically.' : '.')) + '</p>';
+  if (!S.card.onFile && (S.card.stripe || S.card.squareLink)) h += '<div class="panel hot in" style="margin-top:14px"><div class="row"><div><div style="font-weight:700">Save a card</div><div class="small muted">You\'re only charged after each clean is done and the photos are in.</div></div>' +
+    '<button onclick="cardLink(this)">Save card</button></div></div>';
+  h += '<div class="grid" style="margin-top:16px">' + kpi('Cleans', S.stats.cleans, 'all time', 0) + kpi('Photos', S.stats.photos, 'in your reports', 1) + kpi('Rating', S.stats.avgRating || '—', 'your average', 2) + '</div>';
+  h += '<h2>Upcoming</h2>' + (S.upcoming.length ? '<div class="list in">' + S.upcoming.map(j => '<div class="item">' + dateBox(j.date) + '<div class="main"><div class="t">' + esc(homeName(j.home)) + '</div>' +
+    '<div class="s">' + esc(rel(j.date)) + ' · ' + esc(j.status) + (j.sameDay ? ' · same-day check-in' : '') + '</div></div>' + chip(j.booked ? 'Booked' : 'Scheduling', j.booked ? 'solid' : '') + '</div>').join('') + '</div>' :
+    empty('Nothing scheduled', 'Turnovers appear here within the hour of a new booking.'));
+  h += '<h2>Reports</h2>' + (S.done.length ? S.done.map(hostReport).join('') : empty('No reports yet', 'After every clean you get a photo report here and by email.'));
+  h += '<h2>Setup</h2>' + S.homes.map((x, i) => '<div class="panel in" style="--i:' + i + '" id="home' + esc(x.id) + '"><div class="row"><div style="font-weight:700">' + esc(x.name) + '</div>' + statusChip(x.status === 'Active' ? 'Active' : 'Pending') + '</div>' +
+    field(['calendar', 'url', { label: 'Airbnb / VRBO calendar link', hint: 'Airbnb: Calendar → Availability → Connect calendars → Export. ' + (x.lastSync ? 'Last read ' + ago(x.lastSync) + '.' : '') }], x.calendar) +
+    field(['access', 'textarea', { label: 'Door code, lockbox, supplies', hint: 'Only the booked cleaner sees this.' }], x.access) +
+    '<div style="margin-top:12px"><button class="sm" onclick="act(\'saveHome\',Object.assign({id:' + q(x.id) + '},formData(\'home' + esc(x.id) + '\')),\'Saved\',this)">Save</button></div></div>').join('');
+  return h + '<div class="row in" style="margin-top:6px;justify-content:flex-start"><button class="quiet sm" onclick="copy(' + q(S.feed) + ',\'Calendar feed\')">↗ Add turnovers to my phone calendar</button></div>';
+}
+function homeName(id) { return (S.homes.filter(x => x.id === id)[0] || {}).name || ''; }
+function hostReport(j, i) {
+  const all = OPEN[j.id];
+  return '<div class="panel in" style="--i:' + i + '"><div class="row"><div><div style="font-weight:700">' + esc(homeName(j.home)) + ' · ' + esc(day(j.date)) + '</div>' +
+    '<div class="small muted">Cleaned by ' + esc(j.cleaner) + ' · ' + j.photos.length + ' photos · ' + money(j.price) + '</div></div>' + stars(j.rating) + '</div>' +
+    photoGrid(all ? j.photos : j.photos.slice(0, 6)) + (j.photos.length > 6 && !all ? '<button class="quiet sm" style="margin-top:6px" onclick="OPEN[' + q(j.id) + ']=1;render()">Show all ' + j.photos.length + '</button>' : '') +
+    j.issues.map(x => '<p class="small" style="margin:10px 0 0">' + chip(x.type) + ' ' + esc(x.note) + '</p>' + photoGrid(x.photos)).join('') +
+    (!j.rating ? '<hr><div class="row"><span class="small muted">How was this clean?</span><span class="stars" role="group" aria-label="Rate this clean">' +
+      [1, 2, 3, 4, 5].map(n => '<button aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '" onclick="rate(' + q(j.id) + ',' + n + ')" onmouseenter="hoverStars(this,' + n + ')" onmouseleave="hoverStars(this,0)" onfocus="hoverStars(this,' + n + ')" onblur="hoverStars(this,0)">★</button>').join('') + '</span></div>' : '') +
+    (j.canComplain ? '<div style="margin-top:8px"><button class="quiet sm" onclick="problem(' + q(j.id) + ')">Something wrong? Tell us</button></div>' : '') + '</div>';
+}
+function hoverStars(el, n) { Array.from(el.parentNode.children).forEach((b, i) => b.classList.toggle('on', i < n)); }
+function rate(id, n) {
+  if (n <= 3) return openSheet('What could be better?', '<p class="small muted">' + n + ' star' + (n > 1 ? 's' : '') + '. Tell us what to fix and we\'ll make it right.</p>' + field(['fb', 'textarea', { label: 'Feedback', rows: 5 }], '').replace('<textarea', '<textarea id="fb"'),
+    '<button onclick="act(\'rate\',{jobId:' + q(id) + ',stars:' + n + ',feedback:$(\'#fb\').value},\'Thanks, we\\\'re on it\',this).then(r=>r&&closeSheet())">Send</button>');
+  act('rate', { jobId: id, stars: n }, 'Thanks for rating!');
+}
+function problem(id) {
+  openSheet('What went wrong?', '<p class="small muted">We\'ll get back to you shortly and can send a cleaner back at no charge.</p>' + field(['pb', 'textarea', { label: 'Tell us', rows: 5 }], '').replace('<textarea', '<textarea id="pb"'),
+    '<button onclick="act(\'problem\',{jobId:' + q(id) + ',note:$(\'#pb\').value},\'Sent, we\\\'re on it\',this).then(r=>r&&closeSheet())">Send</button>');
+}
+async function cardLink(btn) {
+  btn.classList.add('busy');
+  try { const r = await run('cardLink'); window.top.location.href = r.url; } catch (e) { btn.classList.remove('busy'); }
+}
+
+
+// ======================= CLEANER =======================
+
+/* Cleaner app words: [English, Español, Português]. The test fails if a language is missing or a key is unknown. {n} = a number. */
+const L = {
+  today: ['Today', 'Hoy', 'Hoje'],
+  hi: ['Hi', 'Hola', 'Olá'],
+  booked: ['Booked: {n}', 'Reservados: {n}', 'Agendados: {n}'],
+  offers: ['New offers: {n}', 'Ofertas nuevas: {n}', 'Ofertas novas: {n}'],
+  noJobs: ['No jobs right now. We email you when one comes in.', 'No hay trabajos ahora. Te avisamos por email.', 'Nenhum trabalho agora. Avisamos por email.'],
+  month: ['This month', 'Este mes', 'Este mês'],
+  earned: ['earned', 'ganado', 'ganho'],
+  friday: ['Coming Friday', 'Este viernes', 'Nesta sexta'],
+  afterPay: ['after the host pays', 'cuando paga el dueño', 'quando o dono pagar'],
+  rating: ['Rating', 'Calificación', 'Avaliação'],
+  cleans: ['cleans', 'limpiezas', 'limpezas'],
+  newJobs: ['New jobs', 'Nuevos', 'Novos'],
+  accept: ['Accept', 'Aceptar', 'Aceitar'],
+  noOffers: ['No offers', 'Sin ofertas', 'Sem ofertas'],
+  firstWins: ['First to accept gets the job.', 'El primero en aceptar se lo lleva.', 'O primeiro a aceitar fica com ele.'],
+  myJobs: ['My jobs', 'Mis trabajos', 'Meus trabalhos'],
+  nothing: ['Nothing booked', 'Nada reservado', 'Nada agendado'],
+  acceptHint: ['Accept an offer above and it shows here.', 'Acepta una oferta y aparece aquí.', 'Aceite uma oferta e ela aparece aqui.'],
+  done: ['Done', 'Terminados', 'Concluídos'],
+  photosN: ['{n} photos', '{n} fotos', '{n} fotos'],
+  feed: ['Add my jobs to my phone calendar', 'Agregar a mi calendario', 'Adicionar ao meu calendário'],
+  after: ['after', 'después de', 'depois de'],
+  laundry: ['laundry', 'lavandería', 'lavanderia'],
+  sameDay: ['Same-day', 'Mismo día', 'Mesmo dia'],
+  arrive: ['guests arrive at {n}', 'llegan a las {n}', 'chegam às {n}'],
+  address: ['Address', 'Dirección', 'Endereço'],
+  coming: ['Coming', 'Pronto', 'Em breve'],
+  access: ['Access', 'Acceso', 'Acesso'],
+  askUs: ['Ask us', 'Pregúntanos', 'Pergunte'],
+  start: ['Start job', 'Empezar', 'Começar'],
+  cant: ["I can't do it", 'No puedo', 'Não posso'],
+  checklist: ['Checklist', 'Lista', 'Lista'],
+  photos: ['Photos', 'Fotos', 'Fotos'],
+  photoHint: ['Every room, beds made, bathrooms, kitchen, pool deck.', 'Cada cuarto, camas, baños, cocina, piscina.', 'Cada cômodo, camas, banheiros, cozinha, piscina.'],
+  addPhotos: ['Add photos', 'Subir fotos', 'Enviar fotos'],
+  problems: ['Problems', 'Problemas', 'Problemas'],
+  report: ['Report damage or a missing item', 'Reportar daño o algo que falta', 'Informar dano ou item faltando'],
+  notes: ['Restock or notes for the host', 'Reponer o notas para el dueño', 'Reposição ou notas para o dono'],
+  needed: ['Photos needed: {n}', 'Faltan fotos: {n}', 'Faltam fotos: {n}'],
+  markDone: ['Mark done', 'Terminado', 'Concluído'],
+  uploading: ['Uploading {n}', 'Subiendo {n}', 'Enviando {n}'],
+  upFail: ['{n} photo(s) did not upload. Try again.', '{n} foto(s) no subieron. Intenta otra vez.', '{n} foto(s) não foram enviadas. Tente de novo.'],
+  saved: ['Photos saved ✓', 'Fotos guardadas ✓', 'Fotos salvas ✓'],
+  problem: ['Report a problem', 'Reportar un problema', 'Informar um problema'],
+  type: ['Type', 'Tipo', 'Tipo'],
+  typeHint: ['Damage, maintenance and lost items go to the host right away.', 'Daños y objetos perdidos van al dueño enseguida.', 'Danos e objetos perdidos vão para o dono na hora.'],
+  found: ['What did you find?', '¿Qué encontraste?', 'O que você encontrou?'],
+  photoOpt: ['Photo (optional)', 'Foto (opcional)', 'Foto (opcional)'],
+  send: ['Send report', 'Enviar', 'Enviar'],
+  thanks: ['Reported ✓ thank you', 'Enviado ✓ gracias', 'Enviado ✓ obrigado'],
+  unticked: ['Some checklist items are not ticked. Mark done anyway?', 'Faltan cosas en la lista. ¿Terminar igual?', 'Faltam itens na lista. Concluir mesmo assim?'],
+  greatJob: ['Great job! Photo report sent 🎉', '¡Buen trabajo! Fotos enviadas 🎉', 'Ótimo trabalho! Fotos enviadas 🎉'],
+  giveBack: ['Give this job back? We will offer it to another cleaner. Late drops count against you.', '¿Devolver este trabajo? Cancelar tarde cuenta en tu contra.', 'Devolver este trabalho? Cancelar tarde conta contra você.'],
+  gaveBack: ['Job given back', 'Trabajo devuelto', 'Trabalho devolvido'],
+  notesPh: ['Low on coffee, 1 towel stained…', 'Poco café, 1 toalla manchada…', 'Pouco café, 1 toalha manchada…'],
+  tomorrow: ['Tomorrow', 'Mañana', 'Amanhã'],
+  yesterday: ['Yesterday', 'Ayer', 'Ontem'],
+  inDays: ['In {n} days', 'En {n} días', 'Em {n} dias'],
+  daysAgo: ['{n} days ago', 'Hace {n} días', 'Há {n} dias'],
+  jobCancelled: ['This job was cancelled.', 'Este trabajo fue cancelado.', 'Este trabalho foi cancelado.'],
+  already: ['This job is already yours.', 'Este trabajo ya es tuyo.', 'Este trabalho já é seu.'],
+  taken: ['Sorry, someone already took this one.', 'Ya fue tomado.', 'Já foi aceito.'],
+  notOffered: ['This job is not offered to you.', 'Este trabajo no es para ti.', 'Este trabalho não é para você.'],
+  yours: ["It's yours!", '¡Es tuyo!', 'É seu!']
+};
+const tr = (k, n) => { if (!L[k]) throw new Error('Missing words: ' + k); return L[k].map(x => x.replace('{n}', n)).join(' · '); };
+/* Server lists (checklist items, issue types): English -> [Español, Português]. Only the label is translated; the English value is what gets saved. */
+const LS = {
+  'Strip beds, wash/replace linens, remake all beds': ['Quitar sábanas, lavar/cambiar ropa de cama, tender todas las camas', 'Tirar lençóis, lavar/trocar roupa de cama, arrumar todas as camas'],
+  'Bathrooms: toilets, showers, tubs, sinks, mirrors': ['Baños: inodoros, duchas, tinas, lavabos, espejos', 'Banheiros: vasos, chuveiros, banheiras, pias, espelhos'],
+  'Kitchen: counters, sink, stovetop, microwave, fridge check': ['Cocina: mesones, fregadero, estufa, microondas, revisar nevera', 'Cozinha: bancadas, pia, fogão, micro-ondas, conferir geladeira'],
+  'Dishes washed and put away, dishwasher emptied': ['Platos lavados y guardados, lavavajillas vacío', 'Louça lavada e guardada, lava-louças vazia'],
+  'Floors vacuumed and mopped': ['Pisos aspirados y trapeados', 'Pisos aspirados e passados pano'],
+  'Trash and recycling out, bins lined': ['Basura y reciclaje fuera, bolsas nuevas', 'Lixo e reciclagem para fora, sacos novos'],
+  'Restock: toilet paper, paper towels, soap, coffee': ['Reponer: papel higiénico, toallas de papel, jabón, café', 'Repor: papel higiênico, papel toalha, sabonete, café'],
+  'Pool deck & lanai tidy, furniture straightened': ['Piscina y terraza ordenadas, muebles en su lugar', 'Piscina e varanda arrumadas, móveis no lugar'],
+  'Game room / bonus rooms reset': ['Sala de juegos / cuartos extra en orden', 'Sala de jogos / cômodos extras arrumados'],
+  'Doors locked, lights off, thermostat set': ['Puertas cerradas, luces apagadas, termostato ajustado', 'Portas trancadas, luzes apagadas, termostato ajustado'],
+  'Restock': ['Reponer', 'Repor'],
+  'Damage': ['Daño', 'Dano'],
+  'Maintenance': ['Mantenimiento', 'Manutenção'],
+  'Lost & found': ['Objeto perdido', 'Achados e perdidos'],
+  'Other': ['Otro', 'Outro']
+};
+const trs = s => LS[s] ? [s].concat(LS[s]).join(' · ') : s;
+const relT = ymd => { if (!ymd) return ''; const n = Math.round((dt(ymd) - dt(todayStr())) / 864e5); return n === 0 ? tr('today') : n === 1 ? tr('tomorrow') : n === -1 ? tr('yesterday') : n > 0 ? tr('inDays', n) : tr('daysAgo', -n); };
+const acceptMsg = r => r.key && L[r.key] ? tr(r.key) : r.msg;
+
+function renderCleaner() {
+  $('#topact').innerHTML = S.lead ? chip('Lead', 'solid') : '';
+  const o = S.offers.length, m = S.mine.length;
+  let h = '<p class="label in">' + tr('today') + '</p><h1 class="in">' + L.hi[0] + ' ' + esc(S.name) + '.</h1>' +
+    '<p class="lede in">' + (m ? tr('booked', m) + (o ? '<br>' + tr('offers', o) : '') : o ? tr('offers', o) : tr('noJobs')) + '</p>';
+  h += '<div class="grid" style="margin-top:16px">' + kpi(tr('month'), S.stats.month, tr('earned'), 0, true) + kpi(tr('friday'), S.unpaid, tr('afterPay'), 1, true) + kpi(tr('rating'), S.stats.avgRating || '—', esc(S.stats.done) + ' ' + tr('cleans'), 2) + '</div>';
+  h += '<h2>' + tr('newJobs') + '</h2>' + (o ? S.offers.map((j, i) => '<div class="panel hot in" style="--i:' + i + '"><div class="row"><div class="row tight" style="flex-wrap:nowrap;min-width:0">' + dateBox(j.date) +
+    '<div style="min-width:0"><div style="font-weight:700">' + esc(j.community) + ' · ' + esc(j.beds) + 'bd/' + esc(j.baths) + 'ba</div><div class="small muted">' + esc(relT(j.date)) + ' · ' + L.after[0] + ' ' + esc(j.checkout) + (j.laundry ? ' · ' + tr('laundry') : '') + '</div></div></div>' +
+    '<div class="amt" style="font-size:20px">' + money(j.pay) + '</div></div>' + (j.sameDay ? '<p class="small" style="margin:10px 0 0">' + chip(L.sameDay[0], 'warn') + ' ' + tr('arrive', esc(j.checkin)) + '</p>' : '') +
+    '<button class="wide" style="margin-top:12px" onclick="accept(' + q(j.id) + ',this)">' + tr('accept') + '</button></div>').join('') : empty(tr('noOffers'), tr('firstWins')));
+  h += '<h2>' + tr('myJobs') + '</h2>' + (m ? S.mine.map(myJob).join('') : empty(tr('nothing'), tr('acceptHint')));
+  if (S.done.length) h += '<h2>' + tr('done') + '</h2><div class="list in">' + S.done.map(j => '<div class="item">' + dateBox(j.date) + '<div class="main"><div class="t">' + esc(j.home) + '</div><div class="s">' + tr('photosN', esc(j.photos)) + (j.rating ? ' · ' + esc(j.rating) + '★' : '') + '</div></div><div class="amt">' + money(j.pay) + '</div></div>').join('') + '</div>';
+  return h + '<div class="row in" style="margin-top:14px;justify-content:flex-start"><button class="quiet sm" onclick="copy(' + q(S.feed) + ',\'Calendar feed\')">↗ ' + tr('feed') + '</button></div>';
+}
+
+async function accept(id, btn) {
+  if (btn) btn.classList.add('busy');
+  try { const r = await run('accept', { jobId: id }); toast(acceptMsg(r), !r.ok); S = await run('load'); render(); } catch (e) { if (btn) btn.classList.remove('busy'); }
+}
+
+function myJob(j) {
+  const open = OPEN[j.id];
+  const left = Math.max(0, S.minPhotos - j.photos);
+  let h = '<div class="panel ' + (open ? 'hot' : '') + ' in" id="job' + esc(j.id) + '"><div class="row"><div class="row tight" style="flex-wrap:nowrap;min-width:0">' + dateBox(j.date) + '<div style="min-width:0"><div style="font-weight:700">' + esc(j.home) + '</div>' +
+    '<div class="small muted">' + esc(relT(j.date)) + ' · ' + L.after[0] + ' ' + esc(j.checkout) + (j.laundry ? ' · ' + tr('laundry') : '') + '</div></div></div><div class="amt" style="font-size:18px">' + money(j.pay) + '</div></div>' +
+    (j.sameDay ? '<p class="small" style="margin:10px 0 0">' + chip(L.sameDay[0], 'warn') + ' ' + tr('arrive', esc(j.checkin)) + '</p>' : '') +
+    '<div class="stack small" style="margin-top:12px"><div><span class="muted">' + tr('address') + ': </span>' + (j.address ? esc(j.address) : tr('coming')) +
+    (j.address ? ' · <a target="_blank" rel="noopener" href="https://maps.google.com/?q=' + encodeURIComponent(j.address) + '">Maps ↗</a>' : '') + '</div>' +
+    '<div><span class="muted">' + tr('access') + ': </span>' + (j.access ? esc(j.access) : tr('askUs')) + '</div></div>';
+  if (!open) return h + '<div class="row tight" style="margin-top:14px;justify-content:flex-start"><button onclick="OPEN[' + q(j.id) + ']=1;render()">' + tr('start') + '</button>' +
+    '<button class="quiet sm" onclick="drop(' + q(j.id) + ',this)">' + tr('cant') + '</button></div></div>';
+  h += '<h2 id="ckh' + esc(j.id) + '">' + tr('checklist') + ': ' + j.checklist.length + '/' + S.checklistItems.length + '</h2>' + S.checklistItems.map(c => '<label class="check"><input type="checkbox" class="box ck' + esc(j.id) + '" value="' + esc(c) + '"' +
+    (j.checklist.indexOf(c) !== -1 ? ' checked' : '') + ' onchange="keepChecks(' + q(j.id) + ')"><span>' + esc(trs(c)) + '</span></label>').join('');
+  h += '<h2>' + tr('photos') + '</h2><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap"><div class="ring" id="ring' + esc(j.id) + '" style="--p:' + Math.min(100, Math.round(j.photos / S.minPhotos * 100)) + '" role="img" aria-label="' + j.photos + ' of ' + S.minPhotos + ' photos"><b>' + j.photos + '/' + S.minPhotos + '</b></div>' +
+    '<p class="small muted" style="margin:0">' + tr('photoHint') + '</p></div>' +
+    '<label class="f"><span>' + tr('addPhotos') + '</span><input type="file" accept="image/*" multiple onchange="upload(' + q(j.id) + ',this)"></label>';
+  h += '<h2>' + tr('problems') + '</h2><button class="ghost sm" onclick="issueSheet(' + q(j.id) + ')">⚠ ' + tr('report') + '</button>' +
+    '<label class="f"><span>' + tr('notes') + '</span><textarea id="is' + esc(j.id) + '" rows="2" oninput="keepChecks(' + q(j.id) + ')" placeholder="' + tr('notesPh') + '">' + esc(j.issues) + '</textarea></label>';
+  return h + '<button class="wide" style="margin-top:18px" ' + (left ? 'disabled' : '') + ' onclick="complete(' + q(j.id) + ',this)">' +
+    (left ? tr('needed', left) : '✓ ' + tr('markDone')) + '</button></div>';
+}
+
+async function upload(jobId, input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+  keepChecks(jobId);
+  input.disabled = true;
+  const j = S.mine.filter(x => x.id === jobId)[0];
+  let bad = 0;
+  for (let i = 0; i < files.length; i++) {
+    toast(tr('uploading', (i + 1) + '/' + files.length) + '…');
+    try {
+      const r = await run('uploadPhoto', { jobId: jobId, dataUrl: await shrink(files[i]), name: files[i].name });
+      j.photos = r.count;
+      const ring = $('#ring' + jobId);
+      if (ring) { ring.style.setProperty('--p', Math.min(100, Math.round(j.photos / S.minPhotos * 100))); ring.querySelector('b').textContent = j.photos + '/' + S.minPhotos; }
+    } catch (e) { bad++; }
+  }
+  render();
+  if (bad) toast(tr('upFail', bad + '/' + files.length), true); else toast(tr('saved'));
+}
+
+/** Phone photos are huge; resize to 1600px JPEG before upload. */
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => fail(new Error('Could not read that photo'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function keepChecks(jobId) {
+  const box = $$('.ck' + jobId), notes = $('#is' + jobId);
+  S.mine.forEach(j => { if (j.id === jobId) { if (box.length) j.checklist = box.filter(x => x.checked).map(x => x.value); if (notes) j.issues = notes.value; } });
+  const h = $('#ckh' + jobId);
+  if (h && box.length) h.textContent = tr('checklist') + ': ' + box.filter(x => x.checked).length + '/' + box.length;
+}
+
+function issueSheet(jobId) {
+  keepChecks(jobId);
+  openSheet(tr('problem'), '<div id="fIss"><label class="f"><span>' + tr('type') + '</span><select name="type">' + S.issueTypes.map(t => '<option value="' + esc(t) + '">' + esc(trs(t)) + '</option>').join('') + '</select>' +
+    '<em>' + tr('typeHint') + '</em></label>' + field(['note', 'textarea', { label: tr('found'), rows: 4 }], '') +
+    '<label class="f"><span>' + tr('photoOpt') + '</span><input type="file" id="issPhoto" accept="image/*"></label></div>',
+    '<button onclick="sendIssue(' + q(jobId) + ',this)">' + tr('send') + '</button>');
+}
+async function sendIssue(jobId, btn) {
+  const d = formData('fIss'), f = $('#issPhoto').files[0];
+  btn.classList.add('busy');
+  try { d.jobId = jobId; if (f) d.dataUrl = await shrink(f); await run('reportIssue', d); closeSheet(); toast(tr('thanks')); }
+  catch (e) { /* toast shown */ } finally { btn.classList.remove('busy'); }
+}
+
+async function complete(jobId, btn) {
+  keepChecks(jobId);
+  const j = S.mine.filter(x => x.id === jobId)[0];
+  if (j.checklist.length < S.checklistItems.length && !confirm(tr('unticked'))) return;
+  await act('complete', { jobId: jobId, checklist: j.checklist, issues: j.issues }, tr('greatJob'), btn);
+}
+
+async function drop(jobId, btn) {
+  if (!confirm(tr('giveBack'))) return;
+  await act('drop', { jobId: jobId }, tr('gaveBack'), btn);
+}
+
+start();
+</script>
+</body>
+</html>
