@@ -259,14 +259,18 @@ body{overflow-wrap:anywhere;overflow-x:clip}
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbx3x2vbMvuiQrFthLAgrgJ1qhwnuJbOt_kk5efdK0dt0S7uR7z0RjA7tNBrykl3wsXT/exec";
-const HASH = new URLSearchParams(location.hash.slice(1));
+const H0 = new URLSearchParams(location.hash.slice(1)), Q0 = new URLSearchParams(location.search || '');
+const HASH = { get: k => H0.get(k) || Q0.get(k) };  // links use ?t= (mail apps keep it); old #t= links still work
+if (Q0.get('t')) try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
 // Home-screen icons and bookmarks can lose the #t=..., so this phone remembers the last code it was opened with.
 let SAVED_T = ''; try { if (HASH.get('t')) window.localStorage.setItem('fa_t', HASH.get('t')); SAVED_T = window.localStorage.getItem('fa_t') || ''; } catch (e) {}
 window.addEventListener('hashchange', () => location.reload());
 window.google = { script: { run: { withSuccessHandler: ok => ({ withFailureHandler: bad => ({
   api: (token, action, args) => fetch(API_URL, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ token, action, args }) })
     .then(r => r.json()).catch(() => ({ error: 'Could not connect. Check your internet and try again.' }))
-    .then(d => d.error ? bad(new Error(d.error)) : ok(d.result)) }) }) } } };
+    .then(d => {
+      if (d.error && /not valid/.test(d.error) && !HASH.get('t')) try { window.localStorage.removeItem('fa_t'); } catch (e) {}  // forget a dead saved code
+      return d.error ? bad(new Error(d.error)) : ok(d.result); }) }) }) } } };
 
 const TOKEN = HASH.get('t') || SAVED_T;
 const ACCEPT = HASH.get('accept') || '';
